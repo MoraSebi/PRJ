@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.ComandaController">
+    <children>
+        <VBox layoutX="15.0" layoutY="15.0" spacing="10.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+            <children>
+                <Label text="Gestiune Comenzi">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+
+                <TableView fx:id="tableComenzi" prefHeight="300.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="colData" prefWidth="150.0" text="Data" />
+                        <TableColumn fx:id="colProduse" prefWidth="550.0" text="Produse" />
+                    </columns>
+                </TableView>
+
+                <Label text="Adăugare / Ștergere Comandă:" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <children>
+                        <VBox>
+                            <Label text="ID Comandă" />
+                            <TextField fx:id="txtId" prefWidth="80.0" promptText="ex: 101" />
+                        </VBox>
+                        <VBox>
+                            <Label text="Data (yyyy-MM-dd HH:mm:ss)" />
+                            <TextField fx:id="txtData" prefWidth="180.0" promptText="Optional (azi)" />
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="ID-uri Produse (separate prin virgulă)" />
+                            <TextField fx:id="txtProduseIds" promptText="ex: 1, 5, 12" />
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                    <Button onAction="#handleAdauga" text="Adaugă Comandă" />
+                    <Button onAction="#handleSterge" text="Șterge Comandă" />
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
